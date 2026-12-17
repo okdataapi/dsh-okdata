@@ -1,0 +1,55 @@
+{
+  "name": "@okdata/dsh",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: connects the okdata remote MCP server and adds a skill for reading public data from TikTok, YouTube, X, Reddit, RedNote, Douyin, WeChat and other social and content platforms.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "mcp",
+    "okdata",
+    "social-media-data",
+    "tiktok",
+    "youtube",
+    "rednote",
+    "xiaohongshu",
+    "douyin",
+    "wechat"
+  ],
+  "homepage": "https://okdata.online/integrations/deepseek-harness/?src=gh-dsh-okdata",
+  "bugs": {
+    "url": "https://github.com/okdataapi/dsh-okdata/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/okdataapi/dsh-okdata.git"
+  },
+  "license": "MIT",
+  "author": "okdata <hello@okdata.online>",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "skills",
+    "locale/*.json",
+    "icon.svg",
+    "README.en.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0",
+    "yaml": "^2.6.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

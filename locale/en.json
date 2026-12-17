@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "okdata social data",
+    "description": "Lets the agent read public posts, comments, accounts, search results and trending lists from TikTok, YouTube, X, Instagram, Reddit, RedNote, Douyin, WeChat and other platforms through okdata's remote MCP server (tools mcp__okdata__*), and adds the okdata-social-data skill. Finding an endpoint and its price works without a key; fetching data needs an okdata API key in OKDATA_API_KEY (in the environment DSH starts from or in ~/.dsh/.env), then a restart. Tool calls send their parameters, such as a keyword or a post link, to api.okdata.online. Turning the plugin off removes the tools and the skill."
+  }
+}

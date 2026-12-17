@@ -1,0 +1,25 @@
+# okdata for DeepSeek Harness.
+#
+# okdata-mcp: the okdata remote MCP server over Streamable HTTP, through DSH's
+#   own MCP client. Tools appear as mcp__okdata__find, describe, call,
+#   collect_items, read_more and account. find, describe and account (status)
+#   work without a key; the rest need OKDATA_API_KEY in the environment DSH
+#   starts from (or in $DSH_HOME/.env). X-Source marks calls made through this
+#   plugin in okdata's usage figures.
+# okdata-skills: the skills in this package's skills/ directory, through DSH's
+#   filesystem skill provider, with that directory as its only root.
+- insert:
+    - id: okdata-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: okdata
+        transport: streamable-http
+        url: https://api.okdata.online/mcp
+        headers: !!js "((key) => key ? { 'X-Source': 'dsh-okdata', Authorization: 'Bearer ' + key } : { 'X-Source': 'dsh-okdata' })(process.env.OKDATA_API_KEY?.trim())"
+        toolCallTimeoutMs: 120000
+    - id: okdata-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: okdata
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@okdata/dsh/package.json')), 'skills')

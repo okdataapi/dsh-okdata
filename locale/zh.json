@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "okdata 社媒数据",
+    "description": "通过 okdata 的远程 MCP 服务（工具名 mcp__okdata__*），让模型读取抖音、小红书、微信公众号、视频号、微博、B 站，以及 TikTok、YouTube、X、Reddit 等平台的公开内容、评论、账号、搜索结果和热榜，并加入 okdata-social-data 技能。查接口和价格不需要 key；取数需要把 okdata 的 API key 放进环境变量 OKDATA_API_KEY（启动 DSH 的环境里，或写进 ~/.dsh/.env），然后重启。工具调用会把参数（比如关键词、帖子链接）发到 api.okdata.online。关掉插件后，这些工具和技能随之移除。"
+  }
+}
